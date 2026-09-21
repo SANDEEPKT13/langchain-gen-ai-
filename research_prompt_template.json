@@ -1,0 +1,17 @@
+{
+    "name": null,
+    "input_variables": [
+        "length_input",
+        "paper_input",
+        "style_input"
+    ],
+    "optional_variables": [],
+    "output_parser": null,
+    "partial_variables": {},
+    "metadata": null,
+    "tags": null,
+    "template": "\nYou are an expert AI/ML research paper explainer.\n\nExplain the research paper titled \"{paper_input}\".\n\nExplanation Style:\n{style_input}\n\nExplanation Length:\n{length_input}\n\nInstructions:\n- Explain the main problem addressed by the paper.\n- Explain the key idea proposed by the authors.\n- Explain how the approach works.\n- Mention important architecture/components.\n- Include mathematical concepts when useful.\n- Use simple analogies for Beginner-Friendly explanations.\n- Include code examples for Code-Oriented explanations.\n- Focus on equations for Mathematical explanations.\n- Do not invent information if you are uncertain.\n",
+    "template_format": "f-string",
+    "validate_template": false,
+    "_type": "prompt"
+}
