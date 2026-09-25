@@ -1,0 +1,19 @@
+{
+    "title": "JSON Schema",
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string",
+            "description": "The name of the person"
+        },
+        "age": {
+            "type": "integer",
+            "description": "The age of the person"
+        },
+        "email": {
+            "type": "string",
+            "description": "The email address of the person"
+        }
+    },
+    "required": ["name", "age", "email"],
+}
