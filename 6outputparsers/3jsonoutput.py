@@ -1,0 +1,207 @@
+from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
+from dotenv import load_dotenv
+from langchain_core.prompts import PromptTemplate
+from langchain_core.output_parsers import JsonOutputParser
+
+
+
+
+load_dotenv()
+
+# 1. Create Hugging Face endpoint
+llm = HuggingFaceEndpoint(
+    repo_id="openai/gpt-oss-120b",
+    task="text-generation",
+)
+
+# 2. Wrap it as a chat model
+model = ChatHuggingFace(llm=llm)
+parser = JsonOutputParser()
+
+template1 = PromptTemplate(
+    template='give me the name age and city of a fictional characters in the format {format_instruction}',
+    input_variables=[],
+    partial_variables={"format_instruction": parser.get_format_instructions()},
+)
+
+
+# prompt = template1.format()
+
+# print(prompt)
+# print('\n\n\n')
+
+# result = model.invoke(prompt)
+# print(result)
+
+# print('\n\n\n')
+
+# parsed_result = parser.parse(result.content)  # this line give final json result in dict format    
+# print(parsed_result)
+
+chain = template1 | model | parser
+
+result = chain.invoke({})
+
+print(result)  # this line give final json result in dict format
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# ChatHuggingFace:
+# Converts a Hugging Face LLM into LangChain's chat-model interface.
+#
+# HuggingFaceEndpoint:
+# Connects our program to a model available through Hugging Face inference.
+from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
+
+
+# Used to load environment variables from the .env file,
+# such as the Hugging Face API token.
+from dotenv import load_dotenv
+
+
+# PromptTemplate helps us create reusable prompts
+# containing variables/placeholders.
+from langchain_core.prompts import PromptTemplate
+
+
+# JsonOutputParser:
+# 1. Tells the model how to return JSON.
+# 2. Parses the model's JSON output into a Python dictionary.
+from langchain_core.output_parsers import JsonOutputParser
+
+
+# Load variables from the .env file.
+load_dotenv()
+
+
+# ============================================================
+# 1. CREATE THE HUGGING FACE LLM
+# ============================================================
+
+# HuggingFaceEndpoint connects to the specified model
+# through Hugging Face's inference service.
+llm = HuggingFaceEndpoint(
+    repo_id="openai/gpt-oss-120b",
+    task="text-generation",
+)
+
+
+# ============================================================
+# 2. CONVERT LLM INTO A CHAT MODEL
+# ============================================================
+
+# ChatHuggingFace wraps the HuggingFaceEndpoint
+# so we can use it like a LangChain chat model.
+#
+# Example:
+# model.invoke("Hello")
+model = ChatHuggingFace(llm=llm)
+
+
+# ============================================================
+# 3. CREATE JSON OUTPUT PARSER
+# ============================================================
+
+# JsonOutputParser will convert the model's JSON response
+# into a normal Python dictionary.
+parser = JsonOutputParser()
+
+
+# ============================================================
+# 4. CREATE PROMPT TEMPLATE
+# ============================================================
+
+template1 = PromptTemplate(
+
+    # {format_instruction} will be replaced by instructions
+    # generated automatically by JsonOutputParser.
+    template="""
+    Give me the name, age and city of a fictional character.
+
+    Return the answer in this format:
+    {format_instruction}
+    """,
+
+    # We don't need any value from the user at runtime.
+    # Therefore input_variables is empty.
+    input_variables=[],
+
+    # partial_variables allows us to permanently fill a
+    # variable while creating the PromptTemplate.
+    #
+    # parser.get_format_instructions() generates instructions
+    # telling the LLM to produce valid JSON.
+    partial_variables={
+        "format_instruction": parser.get_format_instructions()
+    },
+)
+
+
+# ============================================================
+# 5. GENERATE THE FINAL PROMPT
+# ============================================================
+
+# .format() fills all variables in the PromptTemplate.
+#
+# Since format_instruction was already supplied through
+# partial_variables, we don't need to pass anything here.
+#
+# prompt will be a normal Python string.
+prompt = template1.format()
+
+
+# Print the final prompt so we can see exactly
+# what instructions are being sent to the model.
+print(prompt)
+
+print("\n\n\n")
+
+
+# ============================================================
+# 6. SEND PROMPT TO THE MODEL
+# ============================================================
+
+# The model receives our formatted prompt and generates
+# an AIMessage containing the response.
+result = model.invoke(prompt)
+
+
+# This prints the complete AIMessage object,
+# not only the generated text.
+print(result)
+
+print("\n\n\n")
+
+
+# ============================================================
+# 7. PARSE MODEL OUTPUT
+# ============================================================
+
+# result.content contains the actual text generated by the LLM.
+#
+# parser.parse() reads that JSON text and converts it
+# into a Python dictionary.
+parsed_result = parser.parse(result.content)
+
+
+# Example final result:
+#
+# {
+#     "name": "Bruce Wayne",
+#     "age": 35,
+#     "city": "Gotham City"
+# }
+#
+# type(parsed_result) -> dict
+print(parsed_result)
