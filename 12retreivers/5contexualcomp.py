@@ -76,3 +76,5 @@ results = compression_retriever.invoke(query)
 for i, doc in enumerate(results):
     print(f"\nDocument {i+1}")
     print(doc.page_content)
+
+
