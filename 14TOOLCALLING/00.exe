@@ -103,3 +103,63 @@
 # -> Python function executes
 # -> ToolMessage returned to LLM
 # -> LLM generates final response.
+
+
+
+
+
+
+What is _arun() in BaseTool?
+_run() is used for synchronous execution, whereas _arun() allows us to define asynchronous execution.
+For example, suppose our tool fetches weather information from an external API.
+Network requests take time. Asynchronous execution allows other tasks to make progress while waiting for the API response.
+
+
+
+
+
+
+You might be wondering why we defined _run() but called .invoke().
+The reason is that .invoke() is already implemented by the parent class, BaseTool.
+We inherit it automatically.
+We don't have to implement .invoke() ourselves. LangChain handles the surrounding execution process and internally calls our _run() method.
+Can we directly call _run()?
+Yes.
+
+
+
+
+
+
+
+# BASETOOL:
+# Parent class provided by LangChain for creating
+# custom tools using object-oriented programming.
+
+# We inherit BaseTool and define:
+# 1. name        -> Tool identity
+# 2. description -> When the LLM should use it
+# 3. args_schema -> Pydantic input validation
+# 4. _run()      -> Actual synchronous execution logic
+# 5. _arun()     -> Optional asynchronous execution logic
+
+# _run():
+# Contains our actual business logic.
+
+# invoke():
+# Inherited from BaseTool.
+# Validates arguments, internally calls _run(),
+# and handles the tool execution result.
+
+# _arun():
+# Defines custom asynchronous execution.
+
+# ainvoke():
+# Executes the tool asynchronously.
+
+# BaseTool is useful when tools require complex
+# business logic, helper methods, API clients,
+# database connections or reusable class architecture.
+
+# All three tool creation methods follow the same
+# tool binding, calling and execution workflow.
